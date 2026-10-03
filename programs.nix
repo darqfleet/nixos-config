@@ -5,6 +5,7 @@
   environment.systemPackages = with pkgs; [
   vim
   wget
+  git
   telegram-desktop
   jetbrains.pycharm
   jetbrains.clion
@@ -14,11 +15,9 @@
   obs-studio
   flameshot
   celluloid
-  rustup
   anydesk
   neovim
   darktable
-  vimPlugins.vim-nix
   libreoffice
   remmina
   inkscape

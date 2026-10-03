@@ -10,9 +10,8 @@
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       modules =  [ 
         ./configuration.nix 
-        ./mypkgs.nix
+        ./programs.nix
       ];
-
     };
   };
 }
