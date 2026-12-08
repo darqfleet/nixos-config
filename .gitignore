@@ -1,2 +1,8 @@
-/*
-!*.nix
+noctalia/.config/noctalia/plugins/todo/settings.json
+noctalia/.config/noctalia/colors.json
+result
+result-*
+.direnv
+*.bak
+*~
+

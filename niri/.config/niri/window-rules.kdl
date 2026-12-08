@@ -1,0 +1,127 @@
+window-rule {
+    // Это регулярное выражение намеренно сделано максимально конкретным,
+    // так как это конфиг по умолчанию, и мы не хотим ложных срабатываний.
+    // Вы можете обойтись просто app-id="wezterm", если хотите.
+    // match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    // default-column-width {}
+}
+
+// Открывать картинку-в-картинке Firefox как плавающее окно по умолчанию.
+// window-window-rule {
+//     // Это регулярное выражение для app-id будет работать для обоих вариантов:
+//     // - обычный Firefox (app-id "firefox")
+//     // - Flatpak Firefox (app-id "org.mozilla.firefox")
+//     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+//     open-floating true
+// }
+
+
+// window-window-rule {
+//app-id "firefox"
+//  }
+//Скругление окон
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+
+
+
+// Пример: заблокировать два менеджера паролей от захвата экрана.
+// (Это правило примера закомментировано с помощью "/-".)
+/-window-window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Используйте это вместо этого, если вы хотите, чтобы они были видны сторонним инструментам создания скриншотов.
+    // block-out-from "screencast"
+}
+
+// Пример: включить скругленные углы для всех окон.
+// (Это правило примера закомментировано с помощью "/-".)
+window-rule {
+    match app-id="alacritty"
+    open-floating true
+
+}
+
+
+// --- Workspaces ---
+window-rule {
+    match app-id="firefox"
+    open-on-workspace "browser"
+    open-maximized true
+}
+window-rule {
+    match app-id="telegram"
+    open-on-workspace "browser"
+    open-maximized true
+}
+window-rule {
+    match app-id="Nautilus"
+    open-on-workspace "finder"
+    open-maximized true
+}
+window-rule {
+    match app-id="nemo"
+    open-on-workspace "finder"
+}
+window-rule {
+    match app-id="md.obsidian.Obsidian"
+    open-on-workspace "obsidian"
+    open-maximized true
+}
+
+
+window-rule {
+    match app-id="com.thincast.rdc"
+    open-on-workspace "work"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="WinBox"
+    open-on-workspace "work"
+    open-maximized true
+    open-focused true
+
+    }
+
+window-rule {
+    match app-id="com.mitchellh.ghostty"
+    // open-floating true
+    // default-column-width { fixed 764; }
+    // default-window-height { fixed 531; }
+}
+// window-rule {
+//     match app-id="firefox"
+//     open-floating true
+// }
+// window-rule {
+//     match app-id="net.lutris.Lutris"
+//     open-floating true
+// }
+window-rule {
+    match app-id="org.telegram.desktop"
+    // open-floating true
+    // default-column-width { fixed 457; }
+    // default-window-height { fixed 828; }
+}
+
+window-rule {
+    match app-id="steam"
+    match app-id=r#"^steam_"#
+    open-on-workspace "game"
+    open-maximized true
+    open-fullscreen true
+    open-focused true
+}
+
+window-rule {
+    match app-id="org.remmina.Remmina"
+    open-floating true
+    default-column-width { proportion 2.0; } // Пытаемся задать двойную ширину
+}

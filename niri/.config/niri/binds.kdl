@@ -1,0 +1,267 @@
+binds {
+// Клавиши состоят из модификаторов, разделенных знаками +, и заканчиваются именем клавиши XKB.
+// Чтобы найти имя XKB для конкретной клавиши, вы можете использовать программу вроде wev.
+//
+// "Mod" — это специальный модификатор, равный Super при работе на TTY и Alt при работе в окне winit.
+//
+// Большинство действий, которые вы можете здесь привязать, также могут быть вызваны программно с помощью
+// `niri msg action do-something`.
+
+// Mod-Shift-/, что обычно совпадает с Mod-?,
+// показывает список важных горячих клавиш.
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+// Предлагаемые привязки для запуска программ: терминал, лаунчер приложений, блокировщик экрана.
+    Mod+N {spawn-sh "nautilus";}
+    Mod+T hotkey-overlay-title="Terminal" { spawn "ghostty"; }
+    Mod+D hotkey-overlay-title="rofi" { spawn-sh "rofi -show drun -theme $HOME/.config/rofi/rofi.rasi"; }
+    Super+Alt+L hotkey-overlay-title="swaylock" { spawn "swaylock"; }
+
+
+// Используйте spawn-sh для выполнения команды оболочки. Делайте так, если вам нужны конвейеры, несколько команд и т.д.
+// Примечание: вся команда передается как один аргумент. Она передается буквально в `sh -c`.
+// Например, это стандартная привязка для переключения экранного диктора (orca).
+    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+
+// Пример привязки клавиш громкости для PipeWire и WirePlumber.
+// Свойство allow-when-locked=true позволяет им работать, даже когда сеанс заблокирован.
+// Использование spawn-sh позволяет передавать несколько аргументов вместе с командой.
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+// Пример привязки клавиш яркости для brightnessctl.
+// Вы также можете использовать обычный spawn с несколькими аргументами (чтобы не использовать "sh"),
+// но вам нужно вручную поместить каждый аргумент в отдельные кавычки "".
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+// Открыть/закрыть обзор: уменьшенное представление рабочих областей и окон.
+// Вы также можете переместить мышь в верхний левый "горячий угол"
+// или сделать смахивание четырьмя пальцами вверх на тачпаде.
+    Mod+O repeat=false { toggle-overview; }
+
+    Mod+Q repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Down  { move-window-down; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+H     { move-column-left; }
+    Mod+Ctrl+J     { move-window-down; }
+    Mod+Ctrl+K     { move-window-up; }
+    Mod+Ctrl+L     { move-column-right; }
+
+// Альтернативные команды, которые перемещаются между рабочими областями при достижении
+// первого или последнего окна в колонке.
+// Mod+J     { focus-window-or-workspace-down; }
+// Mod+K     { focus-window-or-workspace-up; }
+// Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
+// Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    Mod+Shift+Left  { focus-monitor-left; }
+    Mod+Shift+Down  { focus-monitor-down; }
+    Mod+Shift+Up    { focus-monitor-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right; }
+
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+// В качестве альтернативы есть команды для перемещения только одного окна:
+// Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }
+// ...
+
+// А также вы можете переместить целую рабочую область на другой монитор:
+// Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
+// ...
+
+    Mod+Page_Down      { focus-workspace-down; }
+    Mod+Page_Up        { focus-workspace-up; }
+    Mod+U              { focus-workspace-down; }
+    Mod+I              { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    Mod+Ctrl+U         { move-column-to-workspace-down; }
+    Mod+Ctrl+I         { move-column-to-workspace-up; }
+
+// В качестве альтернативы есть команды для перемещения только одного окна:
+// Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
+// ...
+
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+    Mod+Shift+U         { move-workspace-down; }
+    Mod+Shift+I         { move-workspace-up; }
+
+// Вы можете привязать прокрутку колесика мыши, используя следующий синтаксис.
+// Эти привязки будут менять направление в зависимости от настройки natural-scroll.
+//
+// Чтобы не пролистывать рабочие области слишком быстро, вы можете использовать
+// свойство cooldown-ms. Привязка будет ограничена по частоте этим значением.
+// Вы можете установить задержку для любой привязки, но она наиболее полезна для колесика.
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+
+// Обычно прокрутка вверх и вниз с Shift в приложениях приводит к
+// горизонтальной прокрутке; эти привязки повторяют это поведение.
+    Mod+Shift+WheelScrollDown      { focus-column-right; }
+    Mod+Shift+WheelScrollUp        { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+
+// Аналогично, вы можете привязать "такты" прокрутки тачпада.
+// Прокрутка тачпада непрерывна, поэтому для этих привязок она разбивается на
+// дискретные интервалы.
+// На эти привязки также влияет natural-scroll тачпада, поэтому эти
+// примеры привязок "инвертированы", так как у нас natural-scroll включен для
+// тачпадов по умолчанию.
+// Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
+// Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
+
+// Вы можете ссылаться на рабочие области по индексу. Однако имейте в виду, что
+// niri — это динамическая система рабочих областей, поэтому эти команды являются своего рода
+// "действиями по лучшему усмотрению". Попытка сослаться на индекс рабочей области, превышающий
+// текущее количество рабочих областей, приведет к ссылке на самую нижнюю
+// (пустую) рабочую область.
+//
+// Например, при наличии 2 рабочих областей + 1 пустой, индексы 3, 4, 5 и так далее
+// будут ссылаться на 3-ю рабочую область.
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+// В качестве альтернативы есть команды для перемещения только одного окна:
+// Mod+Ctrl+1 { move-window-to-workspace 1; }
+
+// Переключает фокус между текущей и предыдущей рабочей областью.
+// Mod+Tab { focus-workspace-previous; }
+
+// Следующие привязки перемещают сфокусированное окно внутрь и из колонки.
+// Если окно одно, они поглощают его в соседнюю колонку сбоку.
+// Если окно уже находится в колонке, они извлекают его наружу.
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+// Поглотить одно окно справа в нижнюю часть сфокусированной колонки.
+    Mod+Comma  { consume-window-into-column; }
+// Извлечь нижнее окно из сфокусированной колонки вправо.
+    Mod+Period { expel-window-from-column; }
+
+    Mod+R { switch-preset-column-width; }
+// Также возможен цикл по предустановкам в обратном порядке.
+// Mod+R { switch-preset-column-width-back; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+
+// Расширить сфокусированную колонку до пространства, не занятого другими полностью видимыми колонками.
+// Делает колонку "заполняющей остальное пространство".
+    Mod+Ctrl+F { expand-column-to-available-width; }
+
+    Mod+C { center-column; }
+
+// Центрировать все полностью видимые колонки на экране.
+    Mod+Ctrl+C { center-visible-columns; }
+
+// Более точная регулировка ширины.
+// Эта команда также может:
+// * установить ширину в пикселях: "1000"
+// * изменить ширину в пикселях: "-5" или "+5"
+// * установить ширину как процент от ширины экрана: "25%"
+// * изменить ширину как процент от ширины экрана: "-10%" или "+10%"
+// Размеры в пикселях используют логические (масштабированные) пиксели. Например, на выходе с масштабом 2.0,
+// set-column-width "100" сделает так, что колонка будет занимать 200 физических пикселей экрана.
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+// Более точная регулировка высоты, когда окно находится в колонке с другими окнами.
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+// Переместить сфокусированное окно между плавающим и замощенным (tiling) макетом.
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+// Переключить режим отображения колонки с вкладками.
+// Окна в этой колонке будут отображаться как вертикальные вкладки,
+// а не сложенные друг на друга.
+    Mod+W { toggle-column-tabbed-display; }
+
+// Действия для переключения раскладок клавиатуры.
+// Примечание: если вы раскомментируете их, убедитесь, что у вас НЕТ
+// соответствующей горячей клавиши переключения раскладки, настроенной в опциях xkb выше.
+// Наличие обоих одновременно на одной и той же горячей клавише нарушит переключение,
+// так как при нажатии клавиши оно произойдет дважды (один раз через xkb, один раз через niri).
+// Mod+Space       { switch-layout "next"; }
+// Mod+Shift+Space { switch-layout "prev"; }
+
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+// Такие приложения, как клиенты удаленного рабочего стола и программные KVM-переключатели, могут
+// запросить, чтобы niri прекратил обработку определенных здесь сочетаний клавиш,
+// чтобы они могли, например, передавать нажатия клавиш как есть на удаленную машину.
+// Хорошей идеей будет привязать "запасной выход" для переключения ингибитора,
+// чтобы проблемное приложение не могло захватить вашу сессию.
+//
+// Свойство allow-inhibiting=false может быть применено и к другим привязкам,
+// что гарантирует, что niri всегда будет их обрабатывать, даже когда активен ингибитор.
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+// Действие quit (выход) покажет диалог подтверждения, чтобы избежать случайных выходов.
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+
+// Выключает мониторы. Чтобы включить их снова, выполните любое действие, например,
+// подвигайте мышью или нажмите любую другую клавишу.
+    Mod+Shift+P { power-off-monitors; }
+}
