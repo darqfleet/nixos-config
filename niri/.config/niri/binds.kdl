@@ -15,7 +15,7 @@ binds {
     Mod+N {spawn-sh "nautilus";}
     Mod+T hotkey-overlay-title="Terminal" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="rofi" { spawn-sh "rofi -show drun -theme $HOME/.config/rofi/rofi.rasi"; }
-    Super+Alt+L hotkey-overlay-title="swaylock" { spawn "swaylock"; }
+    Super+Alt+L hotkey-overlay-title="Lockscreen" { spawn "noctalia" "msg" "session" "lock"; }
 
 
 // Используйте spawn-sh для выполнения команды оболочки. Делайте так, если вам нужны конвейеры, несколько команд и т.д.

@@ -9,8 +9,8 @@ in
 
     repoPath = lib.mkOption {
       type = lib.types.str;
-      default = "${config.home.homeDirectory}/nixosniri";
-      example = "/home/user/src/nixosniri";
+      default = "${config.home.homeDirectory}/nixos-config";
+      example = "/home/user/src/nixos-config";
       description = ''
         Абсолютный путь к клонированному репозиторию.
         Используется для mkOutOfStoreSymlink, что позволяет вручную редактировать конфигурации,
