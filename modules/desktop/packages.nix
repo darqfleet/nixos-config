@@ -17,5 +17,7 @@
   neovim
   remmina
   inkscape
+  kdePackages.okular
+  darktable
   ];
 }
